@@ -86,3 +86,64 @@ English / Kannada switch for the navigation, headings and main labels. Long expl
 ## Licence
 
 MIT. The reference library drand/tlock is separately licensed.
+
+
+## Demo diagrams
+
+### System architecture
+
+```mermaid
+flowchart LR
+    Admin["Board Controller"] --> Portal["Portal UI<br/>public/index.html"]
+    Officer["Centre Officer"] --> Portal
+    Auditor["Auditor"] --> Portal
+    Portal --> API["REST API<br/>server.js + src/app.js"]
+    API --> Auth["Auth<br/>src/auth.js<br/>scrypt + signed tokens"]
+    API --> Crypto["Crypto<br/>src/crypto.js<br/>AES-256-GCM + Ed25519"]
+    API --> DB[("SQLite<br/>src/db.js")]
+    Crypto --> Beacon["Beacon service<br/>(simulated in demo)"]
+    DB --> Papers["papers<br/>ciphertext only"]
+    DB --> Custody["custody<br/>SHA-256 hash chain"]
+    DB --> Mirror["custody_mirror<br/>board copy"]
+    DB --> Copies["copies<br/>hashes + serials"]
+```
+
+### Lock, unlock, and print flow
+
+```mermaid
+sequenceDiagram
+    actor Admin as Board Controller
+    actor Officer as Centre Officer
+    participant Portal as Portal UI
+    participant API as REST API
+    participant Beacon as Beacon service
+    participant DB as SQLite
+    Admin->>Portal: Lock dummy paper (set release time)
+    Portal->>API: Upload + lock paper
+    API->>DB: Store ciphertext only
+    Officer->>Portal: Verify key before release time
+    Portal->>API: Verify key
+    API-->>Officer: Refused ErrTooEarly (logged)
+    Note over Officer,Beacon: After the release time
+    Officer->>Portal: Fetch from beacon service
+    Portal->>Beacon: Request round key
+    Beacon-->>Portal: Beacon key material
+    Officer->>Portal: Verify key and open print job
+    Portal->>API: Open job + print copy
+    API->>DB: Record copy serial + hash, append custody entry
+    API-->>Officer: Printed copy with zero-width mark
+```
+
+### Custody chain and leak tracing
+
+```mermaid
+flowchart TD
+    Print["Copy printed<br/>unique serial + zero-width mark + CRC-8"] --> Log["Append custody entry<br/>SHA-256 hash chain"]
+    Log --> Mirror["Mirror entry<br/>to board copy"]
+    Leak["Leaked copy found"] --> Decode["Decode zero-width mark"]
+    Decode --> Trace["Leak trace<br/>match serial + hash"]
+    Trace --> Result["Identify centre + printer"]
+    Audit["Auditor verifies chain"] --> Check{"Chain + mirror<br/>consistent?"}
+    Check -->|Yes| OK["Custody verified"]
+    Check -->|No| Tamper["Tampering detected<br/>edit / delete / recompute"]
+```
