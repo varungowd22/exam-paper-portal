@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Paper Delivery · State Examination Board (Demonstration)</title>
+<meta name="description" content="Demonstration portal for time-locked exam paper delivery, an offline print box, a tamper-evident custody log and leak tracing. Not an official government website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23a3141c'/%3E%3Crect x='9' y='14' width='14' height='10' rx='2' fill='%23f7b500'/%3E%3Cpath d='M12 14v-3a4 4 0 0 1 8 0v3' fill='none' stroke='%23f7b500' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="utility" role="navigation" aria-label="Accessibility and language">
+  <div class="wrap">
+    <div class="u-left"><a href="#main" data-i18n="skip">Skip to main content</a></div>
+    <div class="u-right">
+      <span class="u-group" role="group" aria-label="Text size">
+        <button type="button" id="fsDown" aria-label="Decrease text size">A−</button>
+        <button type="button" id="fsReset" aria-label="Normal text size">A</button>
+        <button type="button" id="fsUp" aria-label="Increase text size">A+</button>
+      </span>
+      <button type="button" id="contrast" aria-pressed="false" class="u-pill" data-i18n="contrast">High contrast</button>
+      <span class="u-group" role="group" aria-label="Language">
+        <button type="button" id="langEn" lang="en" aria-pressed="true">English</button>
+        <button type="button" id="langKn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+      </span>
+      <span id="userBox" class="u-user"></span>
+    </div>
+  </div>
+</div>
+
+<div class="ribbon" role="note"><div class="wrap"><strong data-i18n="demoTag">Demonstration portal</strong> <span data-i18n="demoText">built for a student project. This is not an official government website. All people, centres and papers are fictional.</span></div></div>
+
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="#/" aria-label="Home">
+      <svg class="seal" viewBox="0 0 96 96" role="img" aria-label="Portal seal: a padlock inside a ring">
+        <circle cx="48" cy="48" r="45" fill="#fff" stroke="#a3141c" stroke-width="4"/>
+        <circle cx="48" cy="48" r="37" fill="none" stroke="#f7b500" stroke-width="3" stroke-dasharray="2 5"/>
+        <rect x="30" y="44" width="36" height="26" rx="4" fill="#a3141c"/>
+        <path d="M37 44V36a11 11 0 0 1 22 0v8" fill="none" stroke="#a3141c" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="48" cy="56" r="4" fill="#f7b500"/><rect x="46.2" y="57" width="3.6" height="8" rx="1.5" fill="#f7b500"/>
+      </svg>
+      <span class="brand-text">
+        <span class="b-kn" lang="kn">ರಾಜ್ಯ ಪರೀಕ್ಷಾ ಮಂಡಳಿ (ಪ್ರಾತ್ಯಕ್ಷಿಕೆ)</span>
+        <span class="b-en" data-i18n="boardName">State Examination Board (Demonstration)</span>
+        <span class="b-sub" data-i18n="siteName">Secure Question Paper Delivery Portal</span>
+      </span>
+    </a>
+    <div class="clockbox" aria-live="off">
+      <div class="cb-label" data-i18n="ist">Indian Standard Time</div>
+      <div class="cb-time" id="istClock">--:--:--</div>
+      <div class="cb-sub"><span data-i18n="round">Beacon round</span> <span id="roundNo">-</span></div>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true"><i></i><i></i></div>
+</header>
+
+<nav class="mainnav" aria-label="Main">
+  <div class="wrap">
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="navlist">Menu</button>
+    <ul id="navlist"></ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1"><div class="wrap" id="view"><p class="loading">Loading…</p></div></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h2>Portal</h2><a href="#/">Home</a><a href="#/about">About</a><a href="#/api">API documentation</a><a href="#/login">Sign in</a></div>
+      <div><h2>Services</h2><a href="#/papers">Papers</a><a href="#/print">Print box</a><a href="#/custody">Custody log</a><a href="#/leaks">Leak trace</a></div>
+      <div><h2>Open source</h2><a href="https://github.com/drand/tlock" rel="noopener" target="_blank">drand/tlock (reference library)</a><span>Licence: MIT</span></div>
+      <div><h2>Notice</h2><p>This site is a demonstration built for the “Projects That Get You Hired” #20 exercise. It is not run by, affiliated with or endorsed by any government or examination authority. Use dummy papers only.</p></div>
+    </div>
+    <div class="fbot"><span>Content owner: project author · Demonstration only</span><span id="lastUpd">Last updated: -</span></div>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
